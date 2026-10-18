@@ -1,21 +1,16 @@
 {
-  "name": "Revenue Records Management",
-  "short_name": "Revenue Records",
-  "start_url": "./index.html",
+  "name": "తహసీల్దార్ కార్యాలయం",
+  "short_name": "MRO Desk",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0d6efd",
-  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
