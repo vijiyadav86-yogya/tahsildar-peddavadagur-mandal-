@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="te">
-<head>
+<<link rel="manifest" href="manifest.json">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>తహసీల్దార్ కార్యాలయం - పెద్దవడుగూరు మండలం</title>
