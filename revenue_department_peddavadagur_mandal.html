@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revenue Department - Peddavadagur Mandal | Ananthapuramu District</title>
+  <!-- Tailwind CSS CDN for responsive mobile-first styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Noto Sans Telugu typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background-color: #eef2f6;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .telugu-text {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    }
+    /* Hide scrollbar on horizontal mobile tab strip while preserving smooth swipe scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Deep navy & teal radial/linear hero backdrop matching the mobile preview */
+    .hero-mandal-bg {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(13, 148, 136, 0.34) 0%, rgba(15, 41, 66, 0) 52%),
+        radial-gradient(circle at 12% 85%, rgba(20, 184, 166, 0.16) 0%, rgba(9, 26, 43, 0) 48%),
+        linear-gradient(155deg, #07192c 0%, #0d2b47 55%, #0c3b4a 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-slate-950">
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="bg-[#061322] text-slate-200 border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Government of Andhra Pradesh label -->
+      <div class="flex items-center gap-1.5 text-xs font-semibold text-amber-400 tracking-tight">
+        <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+        <span>Government of Andhra Pradesh</span>
+      </div>
+
+      <!-- Right: Telugu toggle + Office Login button (Public Citizen Default) -->
+      <div id="topBarPublicActions" class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          id="langToggleBtn"
+          onclick="toggleTeluguMode()"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/95 hover:bg-slate-700 text-slate-100 border border-slate-700 text-[11px] sm:text-xs font-medium transition cursor-pointer"
+        >
+          <span class="text-teal-400 font-bold telugu-text">తె</span>
+          <span id="langToggleText" class="telugu-text">తెలుగు లేబుల్స్ (Telugu)</span>
+        </button>
+
+        <button
+          type="button"
+          id="openLoginBtn"
+          onclick="openLoginModal()"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-400/60 text-[11px] sm:text-xs font-semibold transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>Office Login</span>
+        </button>
+      </div>
+
+      <!-- Authenticated Office Mode Bar (Hidden unless logged in) -->
+      <div id="topBarOfficeActions" class="hidden flex items-center gap-1.5 sm:gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-950 text-teal-300 border border-teal-500/50 text-[11px] sm:text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+          <span>Office Mode: 1217</span>
+        </span>
+        <button
+          type="button"
+          onclick="openPostModal()"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-bold transition cursor-pointer"
+        >
+          <span>+ Post Circular</span>
+        </button>
+        <button
+          type="button"
+          onclick="logoutOffice()"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-700/70 text-[11px] sm:text-xs font-semibold transition cursor-pointer"
+        >
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO HEADER ==================== -->
+  <header class="hero-mandal-bg text-white border-b-4 border-amber-500 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+      <div class="flex items-start gap-3.5 sm:gap-5">
+        <!-- Crisp Official SVG Emblem Seal Badge (Never an empty box) -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-900/65 border border-slate-500/40 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-9 h-9 sm:w-10 sm:h-10 text-amber-400" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Revenue Department Emblem">
+            <!-- Outer ceremonial arch & pillars -->
+            <path d="M8 40H40" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M12 40V22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20 40V22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M28 40V22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36 40V22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M7 22L24 10L41 22H7Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="rgba(251, 191, 36, 0.14)"/>
+            <circle cx="24" cy="17.5" r="2.2" fill="#2dd4bf"/>
+          </svg>
+        </div>
+
+        <!-- Mandal Badges, Title & Telugu Subtitle -->
+        <div class="min-w-0 flex-1 space-y-1.5">
+          <div class="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+            <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              Mandal Code: 1217
+            </span>
+            <span class="inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/35">
+              Ananthapuramu District, AP
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug pt-0.5">
+            Revenue Department - Peddavadagur Mandal
+          </h1>
+
+          <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+            Office of the Tahsildar, Peddavaduguru &bull;
+            <span class="telugu-text text-amber-300 font-medium block sm:inline mt-0.5 sm:mt-0">
+              రెవెన్యూ శాఖ - పెద్దవడుగూరు మండలం
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Navigation Tabs -->
+    <nav aria-label="Primary Mandal Sections" class="bg-[#071829]/90 border-t border-slate-700/60">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          id="tab-home"
+          onclick="switchTab('home')"
+          class="nav-pill shrink-0 px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#07192c] shadow-sm transition cursor-pointer"
+        >
+          <span>Home</span>
+          <span class="telugu-sub hidden text-xs font-normal text-slate-600 telugu-text"> / హోమ్</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-villages"
+          onclick="switchTab('villages')"
+          class="nav-pill shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 transition cursor-pointer"
+        >
+          <span>About Mandal &amp; Villages</span>
+          <span class="telugu-sub hidden text-xs text-teal-200 telugu-text"> / గ్రామాలు</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-services"
+          onclick="switchTab('services')"
+          class="nav-pill shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 transition cursor-pointer"
+        >
+          <span>Services</span>
+          <span class="telugu-sub hidden text-xs text-teal-200 telugu-text"> / సేవలు</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-notices"
+          onclick="switchTab('notices')"
+          class="nav-pill shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 transition inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Notices &amp; Circulars</span>
+          <span id="noticeBadgeCount" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950">4</span>
+          <span class="telugu-sub hidden text-xs text-teal-200 telugu-text"> / ప్రకటనలు</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-directory"
+          onclick="switchTab('directory')"
+          class="nav-pill shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 transition cursor-pointer"
+        >
+          <span>Office Directory</span>
+          <span class="telugu-sub hidden text-xs text-teal-200 telugu-text"> / కార్యాలయం</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Status Notification -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-xs sm:max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+    <!-- ---------------- TAB 1: HOME ---------------- -->
+    <section id="section-home" class="page-section space-y-5">
+      <!-- Primary Hero Overview Card (Matching Mobile Screenshot Layout) -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="inline-flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5 px-4 py-2 rounded-2xl bg-sky-50/90 border border-sky-200/80 text-sky-950 text-xs sm:text-sm font-bold">
+          <span>Revenue Division: Ananthapuramu</span>
+          <span class="hidden sm:inline text-sky-400">&bull;</span>
+          <span>Mandal Code: 1217</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+          Transparent Land Administration &amp; Citizen Revenue Services for Peddavaduguru
+          <span class="telugu-sub hidden block text-base sm:text-lg font-semibold text-teal-800 telugu-text mt-1">
+            పెద్దవడుగూరు మండల పారదర్శక భూ పరిపాలన మరియు పౌర రెవెన్యూ సేవలు
+          </span>
+        </h2>
+
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Official citizen information portal for the Tahsildar Office, Peddavadagur (Peddavaduguru) Mandal, Ananthapuramu District (Mandal Code: 1217). Access direct links to <strong>Webland 2.0</strong> (RoR 1-B, Adangal &amp; land mutations), <strong>AP MeeSeva</strong> certificate statuses, <strong>Public Grievance Redressal System (PGRS)</strong>, and village-wise revenue notices across all 22 villages in Peddavadagur Mandal.
+        </p>
+
+        <div class="pt-1 flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onclick="switchTab('notices')"
+            class="px-4 py-2.5 rounded-xl bg-[#0d2b47] hover:bg-[#143d63] text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+          >
+            View Notices &amp; Circulars
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('villages')"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            22 Revenue Villages
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('services')"
+            class="px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Citizen Portals (1902 / MeeSeva)
+          </button>
+        </div>
+      </article>
+
+      <!-- Quick Mandal Stats & Latest Bulletins Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Latest Notices Preview -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Latest Mandal 1217 Circulars &amp; Updates</h3>
+              <p class="text-xs text-slate-500">Read-only public bulletin &bull; Published by Tahsildar Office</p>
+            </div>
+            <button
+              type="button"
+              onclick="switchTab('notices')"
+              class="text-xs font-bold text-sky-800 hover:text-teal-700 cursor-pointer"
+            >
+              All Notices &rarr;
+            </button>
+          </div>
+          <div id="homeNoticesPreview" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Mandal At-a-Glance Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2.5">Mandal At a Glance</h3>
+            <dl class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <dt class="text-slate-500">Mandal Code</dt>
+                <dd class="text-base font-extrabold text-slate-900 mt-0.5">1217</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <dt class="text-slate-500">Revenue Villages</dt>
+                <dd class="text-base font-extrabold text-teal-800 mt-0.5">22 Villages</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <dt class="text-slate-500">District</dt>
+                <dd class="font-bold text-slate-800 mt-0.5">Ananthapuramu</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <dt class="text-slate-500">PGRS Day</dt>
+                <dd class="font-bold text-amber-800 mt-0.5">Every Monday</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>Citizen Notice:</strong> Public visitors view all circulars in read-only mode. Authorized staff use <strong>Office Login</strong> to publish updates.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- TAB 2: ABOUT MANDAL & VILLAGES ---------------- -->
+    <section id="section-villages" class="page-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              About Peddavadagur Mandal &amp; 22 Revenue Villages
+              <span class="telugu-sub hidden block text-sm font-semibold text-teal-800 telugu-text mt-0.5">
+                పెద్దవడుగూరు మండలం మరియు 22 రెవెన్యూ గ్రామాల జాబితా
+              </span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Mandal Code: 1217 &bull; Ananthapuramu District, Andhra Pradesh. Search by village name, Telugu name, or code.
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200 text-xs font-bold">
+            22 Revenue Villages
+          </span>
+        </div>
+
+        <!-- Search & Cluster Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="villageSearch" class="sr-only">Search Peddavadagur revenue village</label>
+            <input
+              type="text"
+              id="villageSearch"
+              oninput="renderVillages()"
+              placeholder="Search village (e.g., Peddavaduguru, Chitrachedu, Virupapuram)..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+            />
+          </div>
+          <div>
+            <label for="clusterFilter" class="sr-only">Filter by Revenue Inspector cluster</label>
+            <select
+              id="clusterFilter"
+              onchange="renderVillages()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+            >
+              <option value="ALL">All RI Clusters (22)</option>
+              <option value="Peddavaduguru RI">Peddavaduguru RI Cluster</option>
+              <option value="Chitrachedu RI">Chitrachedu RI Cluster</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Villages Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-700 font-bold">
+              <tr>
+                <th class="px-3.5 py-3 text-left">#</th>
+                <th class="px-3.5 py-3 text-left">Village Name</th>
+                <th class="px-3.5 py-3 text-left telugu-text">గ్రామ నామం</th>
+                <th class="px-3.5 py-3 text-left">Code</th>
+                <th class="px-3.5 py-3 text-left">RI Cluster</th>
+                <th class="px-3.5 py-3 text-left">Secretariat Jurisdiction</th>
+              </tr>
+            </thead>
+            <tbody id="villagesTableBody" class="divide-y divide-slate-200 bg-white">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p id="villageCounterText" class="text-xs text-slate-500 font-medium"></p>
+      </div>
+    </section>
+
+    <!-- ---------------- TAB 3: SERVICES ---------------- -->
+    <section id="section-services" class="page-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Citizen Revenue Services &amp; Official Portals
+            <span class="telugu-sub hidden block text-sm font-semibold text-teal-800 telugu-text mt-0.5">
+              పౌర రెవెన్యూ సేవలు మరియు ప్రభుత్వ పోర్టల్ లింకులు
+            </span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Official Andhra Pradesh land record, certificate, grievance, and passbook services for Peddavadagur Mandal (1217).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Webland 2.0 -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">Land Records</span>
+                <span class="text-xs text-slate-500 font-semibold">RoR 1-B &amp; Adangal</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Webland 2.0 Portal</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Verify digital Pahani / Adangal, RoR 1-B extracts, survey numbers, and land mutation status for Peddavaduguru Mandal villages.
+              </p>
+            </div>
+            <a
+              href="https://webland.ap.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#0d2b47] hover:bg-[#143d63] text-white text-xs sm:text-sm font-semibold transition"
+            >
+              Open Webland 2.0 &nearr;
+            </a>
+          </div>
+
+          <!-- AP MeeSeva -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-900">Certificates</span>
+                <span class="text-xs text-slate-500 font-semibold">MeeSeva &amp; GSWS</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">AP MeeSeva Services</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Apply and track Caste, Income, Residence/Nativity, EWS, and Family Member certificates through Village Secretariats or MeeSeva centers.
+              </p>
+            </div>
+            <a
+              href="https://ap.meeseva.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition"
+            >
+              Open AP MeeSeva &nearr;
+            </a>
+          </div>
+
+          <!-- PGRS 1902 -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">Grievances</span>
+                <span class="text-xs text-slate-500 font-bold">Helpline: 1902</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Public Grievance Redressal System (PGRS)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Register revenue petitions, boundary survey requests, and land record grievances online, by calling <strong>1902</strong>, or at Monday Mandal PGRS.
+              </p>
+            </div>
+            <a
+              href="https://pgrs.ap.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition"
+            >
+              Open PGRS Portal &nearr;
+            </a>
+          </div>
+
+          <!-- PPB e-KYC -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-900">Passbooks</span>
+                <span class="text-xs text-slate-500 font-semibold">Aadhaar e-KYC</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">PPB e-KYC &amp; Boundary Demarcation</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Complete Pattadar Passbook (PPB) e-KYC with Aadhaar &amp; passbook copy at your Village Secretariat, or apply for F-Line survey via Mandal Surveyor.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="switchTab('directory')"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              View Mandal Office Contacts &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- TAB 4: NOTICES & CIRCULARS ---------------- -->
+    <section id="section-notices" class="page-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Notices &amp; Circulars — Peddavadagur Mandal (1217)
+              <span class="telugu-sub hidden block text-sm font-semibold text-teal-800 telugu-text mt-0.5">
+                పెద్దవడుగూరు మండల అధికారిక ప్రకటనలు మరియు సర్క్యులర్లు
+              </span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Official revenue notices, camp dates, e-KYC schedules, and survey updates.
+            </p>
+          </div>
+
+          <!-- Only visible when authenticated via Office Login -->
+          <div id="noticesStaffBar" class="hidden">
+            <button
+              type="button"
+              onclick="openPostModal()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0d2b47] hover:bg-[#143d63] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+            >
+              <span>+ Post New Circular / Notice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Read-Only Citizen Indicator (Default) -->
+        <div id="citizenModeBanner" class="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span>
+            <strong>Citizen Read-Only Mode:</strong> Visitors can read and search circulars. Only authorized Mandal 1217 staff can add, edit, or delete notices.
+          </span>
+          <button
+            type="button"
+            onclick="openLoginModal()"
+            class="font-bold text-[#0d2b47] underline hover:text-teal-700 cursor-pointer"
+          >
+            Office Login
+          </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="flex flex-wrap gap-1.5" id="noticeCategoryBar">
+            <button type="button" data-cat="ALL" onclick="selectNoticeCategory('ALL')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0d2b47] text-white cursor-pointer">All</button>
+            <button type="button" data-cat="Circular" onclick="selectNoticeCategory('Circular')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Circulars</button>
+            <button type="button" data-cat="e-KYC & PPB" onclick="selectNoticeCategory('e-KYC & PPB')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">e-KYC &amp; PPB</button>
+            <button type="button" data-cat="Land Survey" onclick="selectNoticeCategory('Land Survey')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Land Survey</button>
+            <button type="button" data-cat="PGRS Camp" onclick="selectNoticeCategory('PGRS Camp')" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">PGRS Camp</button>
+          </div>
+          <input
+            type="text"
+            id="noticeSearchInput"
+            oninput="renderNotices()"
+            placeholder="Search circular title, village, or Rc. No..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47] sm:w-64"
+          />
+        </div>
+
+        <!-- Notices Cards Container -->
+        <div id="noticesContainer" class="space-y-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- TAB 5: OFFICE DIRECTORY ---------------- -->
+    <section id="section-directory" class="page-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Office Directory — Tahsildar Office, Peddavaduguru
+            <span class="telugu-sub hidden block text-sm font-semibold text-teal-800 telugu-text mt-0.5">
+              తహసీల్దార్ కార్యాలయ అధికారుల వివరాలు - పెద్దవడుగూరు (1217)
+            </span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Mandal Code: 1217 &bull; Revenue Division: Ananthapuramu &bull; Andhra Pradesh.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-[#0d2b47] text-white">Mandal Head</span>
+            <h3 class="font-bold text-slate-900">Tahsildar</h3>
+            <p class="text-xs text-teal-800 font-semibold telugu-text">తహశీల్దార్, పెద్దవడుగూరు</p>
+            <p class="text-xs text-slate-600 pt-1">Land administration, executive magistrate duties, and mandal grievances.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-teal-800 text-white">Supervisory</span>
+            <h3 class="font-bold text-slate-900">Deputy Tahsildar</h3>
+            <p class="text-xs text-teal-800 font-semibold telugu-text">ఉప తహశీల్దార్</p>
+            <p class="text-xs text-slate-600 pt-1">Webland mutations, MeeSeva verifications, and civil supplies supervision.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-amber-600 text-white">Field Enquiry</span>
+            <h3 class="font-bold text-slate-900">Revenue Inspector (RI)</h3>
+            <p class="text-xs text-teal-800 font-semibold telugu-text">రెవెన్యూ ఇన్‌స్పెక్టర్</p>
+            <p class="text-xs text-slate-600 pt-1">Village inspections, crop/certificate enquiries, and VRO coordination.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-white">Survey Wing</span>
+            <h3 class="font-bold text-slate-900">Mandal Surveyor</h3>
+            <p class="text-xs text-teal-800 font-semibold telugu-text">మండల సర్వేయర్</p>
+            <p class="text-xs text-slate-600 pt-1">F-Line boundary surveys, sub-divisions, and land measurement petitions.</p>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-[#0d2b47] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-xs sm:text-sm">
+            <p class="font-bold text-amber-300">Office of the Tahsildar, Peddavaduguru</p>
+            <p class="text-slate-200">Peddavaduguru Mandal, Ananthapuramu District, Andhra Pradesh &bull; Mandal Code: 1217</p>
+            <p class="text-slate-300 text-xs">Working Hours: Monday – Saturday, 10:30 AM – 5:00 PM &bull; AP Citizen Helpline: 1902</p>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('villages')"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shrink-0 transition cursor-pointer"
+          >
+            Check Village Secretariats
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#061322] text-slate-300 border-t border-slate-800 py-5 px-4 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>Revenue Department - Peddavadagur Mandal (Code: 1217) &bull; Ananthapuramu District, AP</p>
+      <p class="text-slate-400">Citizen Information Portal &bull; Read-Only Public Access</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: OFFICE LOGIN MODAL ==================== -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0d2b47] text-white px-5 py-4 flex items-center justify-between border-b-2 border-amber-500">
+        <div>
+          <h3 class="font-bold text-base">Office Staff Login</h3>
+          <p class="text-xs text-slate-300">Peddavadagur Mandal (Code: 1217)</p>
+        </div>
+        <button type="button" onclick="closeLoginModal()" class="text-slate-300 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Close login modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="p-5 space-y-4">
+        <div id="loginErrorMsg" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
+          Invalid Staff ID or Password. Please try again.
+        </div>
+
+        <div>
+          <label for="staffIdInput" class="block text-xs font-bold text-slate-700 mb-1">Staff ID</label>
+          <input
+            type="text"
+            id="staffIdInput"
+            required
+            placeholder="tah1217"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+          />
+        </div>
+
+        <div>
+          <label for="staffPassInput" class="block text-xs font-bold text-slate-700 mb-1">Office Password</label>
+          <input
+            type="password"
+            id="staffPassInput"
+            required
+            placeholder="Enter password"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+          />
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-slate-700 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-amber-950 block">Authorized Mandal Credentials:</span>
+            <span class="font-mono">ID: <strong>tah1217</strong> &bull; Pass: <strong>revenue@1217</strong></span>
+          </div>
+          <button type="button" onclick="fillStaffCredentials()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
+            Fill
+          </button>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0d2b47] hover:bg-[#143d63] text-white text-xs font-bold cursor-pointer">
+            Login to Office Mode
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: POST / EDIT CIRCULAR MODAL ==================== -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0d2b47] text-white px-5 py-4 flex items-center justify-between border-b-2 border-teal-400">
+        <div>
+          <h3 id="postModalTitle" class="font-bold text-base">Post Peddavadagur Circular / Notice</h3>
+          <p class="text-xs text-slate-300">Saved locally in browser storage (Mandal 1217)</p>
+        </div>
+        <button type="button" onclick="closePostModal()" class="text-slate-300 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Close post modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="postForm" onsubmit="handlePostFormSubmit(event)" class="p-5 space-y-3.5">
+        <input type="hidden" id="editNoticeId" value="" />
+
+        <div>
+          <label for="noticeTitleInput" class="block text-xs font-bold text-slate-700 mb-1">Circular / Notice Title *</label>
+          <input
+            type="text"
+            id="noticeTitleInput"
+            required
+            placeholder="e.g., Special e-KYC & Adangal Camp at Chitrachedu"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="noticeCategoryInput" class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+            <select id="noticeCategoryInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0d2b47]">
+              <option value="Circular">Circular</option>
+              <option value="e-KYC & PPB">e-KYC &amp; PPB</option>
+              <option value="Land Survey">Land Survey</option>
+              <option value="PGRS Camp">PGRS Camp</option>
+            </select>
+          </div>
+          <div>
+            <label for="noticeVillageInput" class="block text-xs font-bold text-slate-700 mb-1">Village / Jurisdiction</label>
+            <input
+              type="text"
+              id="noticeVillageInput"
+              value="Peddavaduguru Mandal (All Villages)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="noticeRefInput" class="block text-xs font-bold text-slate-700 mb-1">Reference / Rc. No.</label>
+            <input
+              type="text"
+              id="noticeRefInput"
+              placeholder="e.g., Rc.B/301/2026"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+            />
+          </div>
+          <div>
+            <label for="noticeDateInput" class="block text-xs font-bold text-slate-700 mb-1">Date</label>
+            <input
+              type="date"
+              id="noticeDateInput"
+              required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="noticeMatterInput" class="block text-xs font-bold text-slate-700 mb-1">Matter / Details (English or Telugu) *</label>
+          <textarea
+            id="noticeMatterInput"
+            rows="4"
+            required
+            placeholder="Enter official instructions, dates, documents required, or village notice details..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2b47]"
+          ></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closePostModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#0d2b47] hover:bg-[#143d63] text-white text-xs font-bold cursor-pointer">
+            Publish Notice
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- 1. PEDDAVADAGUR MANDAL (1217) — 22 REVENUE VILLAGES ----------
+    const peddavadagurVillages = [
+      { no: 1, name: "Peddavaduguru", telugu: "పెద్దవడుగూరు", code: "121701", cluster: "Peddavaduguru RI", secretariat: "Peddavaduguru HQ Secretariat" },
+      { no: 2, name: "Chitrachedu", telugu: "చిత్రాచెడు", code: "121702", cluster: "Chitrachedu RI", secretariat: "Chitrachedu Grama Sachivalayam" },
+      { no: 3, name: "Virupapuram", telugu: "విరూపాపురం", code: "121703", cluster: "Peddavaduguru RI", secretariat: "Virupapuram Secretariat" },
+      { no: 4, name: "Kristipadu", telugu: "క్రిష్టిపాడు", code: "121704", cluster: "Chitrachedu RI", secretariat: "Kristipadu Secretariat" },
+      { no: 5, name: "Miduthuru", telugu: "మిడుతూరు", code: "121705", cluster: "Chitrachedu RI", secretariat: "Miduthuru Secretariat" },
+      { no: 6, name: "Dimbagudi", telugu: "దింబగుడి", code: "121706", cluster: "Chitrachedu RI", secretariat: "Dimbagudi Secretariat" },
+      { no: 7, name: "Kandlagudur", telugu: "కండ్లగుడూరు", code: "121707", cluster: "Chitrachedu RI", secretariat: "Kandlagudur Secretariat" },
+      { no: 8, name: "Konapuram", telugu: "కోనాపురం", code: "121708", cluster: "Peddavaduguru RI", secretariat: "Konapuram Secretariat" },
+      { no: 9, name: "Gooty Ananthapuram", telugu: "గుత్తి అనంతపురం", code: "121709", cluster: "Peddavaduguru RI", secretariat: "Gooty Ananthapuram Secretariat" },
+      { no: 10, name: "Nagalapuram", telugu: "నాగలాపురం", code: "121710", cluster: "Chitrachedu RI", secretariat: "Nagalapuram Secretariat" },
+      { no: 11, name: "Bheemunipalli", telugu: "భీమునిపల్లి", code: "121711", cluster: "Peddavaduguru RI", secretariat: "Bheemunipalli Secretariat" },
+      { no: 12, name: "Chinnapappuru", telugu: "చిన్నపప్పూరు", code: "121712", cluster: "Peddavaduguru RI", secretariat: "Chinnapappuru Secretariat" },
+      { no: 13, name: "Gopurajupalli", telugu: "గోపురాజుపల్లి", code: "121713", cluster: "Peddavaduguru RI", secretariat: "Gopurajupalli Secretariat" },
+      { no: 14, name: "Kasepalli", telugu: "కాశేపల్లి", code: "121714", cluster: "Peddavaduguru RI", secretariat: "Kasepalli Secretariat" },
+      { no: 15, name: "Lakshumpalli", telugu: "లక్ష్మంపల్లి", code: "121715", cluster: "Peddavaduguru RI", secretariat: "Lakshumpalli Secretariat" },
+      { no: 16, name: "Mallapuram", telugu: "మల్లాపురం", code: "121716", cluster: "Chitrachedu RI", secretariat: "Mallapuram Secretariat" },
+      { no: 17, name: "Medimakulapalli", telugu: "మేడిమాకులపల్లి", code: "121717", cluster: "Peddavaduguru RI", secretariat: "Medimakulapalli Secretariat" },
+      { no: 18, name: "Muppalagooty", telugu: "ముప్పలగుత్తి", code: "121718", cluster: "Peddavaduguru RI", secretariat: "Muppalagooty Secretariat" },
+      { no: 19, name: "Peddapappuru (Part)", telugu: "పెద్దపప్పూరు (భాగం)", code: "121719", cluster: "Peddavaduguru RI", secretariat: "Peddapappuru Part Secretariat" },
+      { no: 20, name: "Pennahobilam", telugu: "పెన్నహోబిళం", code: "121720", cluster: "Chitrachedu RI", secretariat: "Pennahobilam Secretariat" },
+      { no: 21, name: "Ramagiri", telugu: "రామగిరి", code: "121721", cluster: "Chitrachedu RI", secretariat: "Ramagiri Secretariat" },
+      { no: 22, name: "Teliki", telugu: "తెలికి", code: "121722", cluster: "Peddavaduguru RI", secretariat: "Teliki Secretariat" }
+    ];
+
+    // ---------- 2. DEFAULT MANDAL NOTICES & STORAGE KEYS ----------
+    const NOTICES_STORAGE_KEY = "peddavadagur_1217_notices_data";
+    const SESSION_AUTH_KEY = "peddavadagur_1217_staff_logged_in";
+    const STAFF_ID = "tah1217";
+    const STAFF_PASS = "revenue@1217";
+
+    const initialNotices = [
+      {
+        id: "n-1",
+        title: "Webland 2.0 Adangal / 1-B Verification & PPB e-KYC Camp",
+        category: "e-KYC & PPB",
+        village: "All Villages (Mandal 1217)",
+        refNo: "Rc.B/215/2026",
+        date: "2026-11-25",
+        content: "Pattadars of Peddavadagur Mandal are requested to visit their respective Village Secretariats with Aadhaar, Pattadar Passbook, and land documents to complete PPB e-KYC and verify Webland 2.0 entries."
+      },
+      {
+        id: "n-2",
+        title: "Monday Mandal PGRS Grievance Redressal Session at Tahsildar Office",
+        category: "PGRS Camp",
+        village: "Peddavaduguru",
+        refNo: "Rc.A/112/2026",
+        date: "2026-11-23",
+        content: "Public grievance petitions related to land records, MeeSeva certificate statuses, and revenue matters will be received every Monday from 10:30 AM at the Tahsildar Office, Peddavaduguru."
+      },
+      {
+        id: "n-3",
+        title: "F-Line Boundary Survey & Sub-Division Schedule — Chitrachedu & Virupapuram",
+        category: "Land Survey",
+        village: "Chitrachedu & Virupapuram",
+        refNo: "Rc.S/64/2026",
+        date: "2026-11-20",
+        content: "Mandal Surveyor and Village Surveyors will conduct field demarcation for pending MeeSeva F-Line survey petitions in Chitrachedu and Virupapuram clusters this week."
+      },
+      {
+        id: "n-4",
+        title: "Rabi Crop Adangal & E-Crop Booking Circular for Village Secretariats",
+        category: "Circular",
+        village: "All Villages (Mandal 1217)",
+        refNo: "Rc.C/98/2026",
+        date: "2026-11-16",
+        content: "All Village Revenue Officers (VROs) and secretariats are instructed to assist farmers of Peddavaduguru Mandal in verifying Rabi crop booking and Adangal details."
+      }
+    ];
+
+    let noticesList = [];
+    let selectedCategory = "ALL";
+    let isTeluguEnabled = false;
+    let isStaffLoggedIn = false;
+
+    // ---------- 3. INITIALIZATION & AUTHENTICATION ----------
+    function loadNoticesFromStorage() {
+      try {
+        const raw = localStorage.getItem(NOTICES_STORAGE_KEY);
+        if (raw) {
+          noticesList = JSON.parse(raw);
+        } else {
+          noticesList = [...initialNotices];
+          saveNoticesToStorage();
+        }
+      } catch (err) {
+        noticesList = [...initialNotices];
+      }
+    }
+
+    function saveNoticesToStorage() {
+      try {
+        localStorage.setItem(NOTICES_STORAGE_KEY, JSON.stringify(noticesList));
+      } catch (err) {
+        showToast("Storage limit reached; changes apply to current session.");
+      }
+    }
+
+    function restoreAuthSession() {
+      try {
+        isStaffLoggedIn = sessionStorage.getItem(SESSION_AUTH_KEY) === "true";
+      } catch (err) {
+        isStaffLoggedIn = false;
+      }
+      syncRoleUI();
+    }
+
+    function syncRoleUI() {
+      const publicTop = document.getElementById("topBarPublicActions");
+      const officeTop = document.getElementById("topBarOfficeActions");
+      const noticesStaffBar = document.getElementById("noticesStaffBar");
+      const citizenBanner = document.getElementById("citizenModeBanner");
+
+      if (isStaffLoggedIn) {
+        publicTop.classList.add("hidden");
+        officeTop.classList.remove("hidden");
+        noticesStaffBar.classList.remove("hidden");
+        citizenBanner.classList.add("hidden");
+      } else {
+        publicTop.classList.remove("hidden");
+        officeTop.classList.add("hidden");
+        noticesStaffBar.classList.add("hidden");
+        citizenBanner.classList.remove("hidden");
+      }
+      renderNotices();
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginErrorMsg").classList.add("hidden");
+      document.getElementById("loginForm").reset();
+      document.getElementById("loginModal").classList.remove("hidden");
+      document.getElementById("staffIdInput").focus();
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.add("hidden");
+    }
+
+    function fillStaffCredentials() {
+      document.getElementById("staffIdInput").value = STAFF_ID;
+      document.getElementById("staffPassInput").value = STAFF_PASS;
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const idVal = document.getElementById("staffIdInput").value.trim();
+      const passVal = document.getElementById("staffPassInput").value;
+
+      if (idVal === STAFF_ID && passVal === STAFF_PASS) {
+        isStaffLoggedIn = true;
+        try {
+          sessionStorage.setItem(SESSION_AUTH_KEY, "true");
+        } catch (err) {}
+        closeLoginModal();
+        syncRoleUI();
+        showToast("Office Mode active (Mandal 1217). You can now post or edit notices.");
+      } else {
+        document.getElementById("loginErrorMsg").classList.remove("hidden");
+      }
+    }
+
+    function logoutOffice() {
+      isStaffLoggedIn = false;
+      try {
+        sessionStorage.removeItem(SESSION_AUTH_KEY);
+      } catch (err) {}
+      closePostModal();
+      syncRoleUI();
+      showToast("Logged out. Returned to Citizen Read-Only View.");
+    }
+
+    // ---------- 4. TAB SWITCHING & TELUGU LABELS TOGGLE ----------
+    function switchTab(tabKey) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+      const activeSection = document.getElementById("section-" + tabKey);
+      if (activeSection) activeSection.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-pill").forEach(pill => {
+        pill.classList.remove("bg-white", "text-[#07192c]", "font-bold", "shadow-sm");
+        pill.classList.add("text-slate-200", "font-medium", "hover:bg-white/10");
+      });
+
+      const activePill = document.getElementById("tab-" + tabKey);
+      if (activePill) {
+        activePill.classList.remove("text-slate-200", "font-medium", "hover:bg-white/10");
+        activePill.classList.add("bg-white", "text-[#07192c]", "font-bold", "shadow-sm");
+      }
+    }
+
+    function toggleTeluguMode() {
+      isTeluguEnabled = !isTeluguEnabled;
+      document.querySelectorAll(".telugu-sub").forEach(el => {
+        if (isTeluguEnabled) {
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+      document.getElementById("langToggleText").textContent = isTeluguEnabled
+        ? "English Labels"
+        : "తెలుగు లేబుల్స్ (Telugu)";
+      showToast(isTeluguEnabled ? "Telugu labels shown" : "English labels active");
+    }
+
+    // ---------- 5. RENDER 22 VILLAGES ----------
+    function renderVillages() {
+      const searchTerm = (document.getElementById("villageSearch")?.value || "").trim().toLowerCase();
+      const clusterVal = document.getElementById("clusterFilter")?.value || "ALL";
+      const tbody = document.getElementById("villagesTableBody");
+
+      const matches = peddavadagurVillages.filter(v => {
+        const textMatch =
+          v.name.toLowerCase().includes(searchTerm) ||
+          v.telugu.includes(searchTerm) ||
+          v.code.includes(searchTerm) ||
+          v.secretariat.toLowerCase().includes(searchTerm);
+        const clusterMatch = clusterVal === "ALL" || v.cluster === clusterVal;
+        return textMatch && clusterMatch;
+      });
+
+      if (matches.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="px-4 py-6 text-center text-slate-500">
+              No matching revenue villages found in Peddavadagur Mandal (1217).
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = matches.map(v => `
+          <tr class="hover:bg-sky-50/50 transition">
+            <td class="px-3.5 py-2.5 text-slate-500 font-semibold">${v.no}</td>
+            <td class="px-3.5 py-2.5 font-bold text-slate-900">${escapeHtml(v.name)}</td>
+            <td class="px-3.5 py-2.5 text-slate-700 telugu-text">${escapeHtml(v.telugu)}</td>
+            <td class="px-3.5 py-2.5 font-mono text-xs text-slate-600">${escapeHtml(v.code)}</td>
+            <td class="px-3.5 py-2.5">
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${v.cluster.startsWith("Peddavaduguru") ? "bg-sky-100 text-sky-900" : "bg-teal-100 text-teal-900"}">
+                ${escapeHtml(v.cluster)}
+              </span>
+            </td>
+            <td class="px-3.5 py-2.5 text-xs text-slate-600">${escapeHtml(v.secretariat)}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("villageCounterText").textContent =
+        `Showing ${matches.length} of ${peddavadagurVillages.length} villages in Peddavadagur Mandal (Mandal Code: 1217).`;
+    }
+
+    // ---------- 6. RENDER & MANAGE NOTICES ----------
+    function selectNoticeCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        if (btn.getAttribute("data-cat") === cat) {
+          btn.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200", "font-semibold");
+          btn.classList.add("bg-[#0d2b47]", "text-white", "font-bold");
+        } else {
+          btn.classList.remove("bg-[#0d2b47]", "text-white", "font-bold");
+          btn.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200", "font-semibold");
+        }
+      });
+      renderNotices();
+    }
+
+    function renderNotices() {
+      const badge = document.getElementById("noticeBadgeCount");
+      if (badge) badge.textContent = noticesList.length;
+
+      // Home tab preview (top 2)
+      const homePreview = document.getElementById("homeNoticesPreview");
+      if (homePreview) {
+        homePreview.innerHTML = noticesList.slice(0, 2).map(n => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-bold">${escapeHtml(n.category)}</span>
+              <span>${escapeHtml(n.date)} &bull; ${escapeHtml(n.village)}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(n.title)}</h4>
+            <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(n.content)}</p>
+          </div>
+        `).join("");
+      }
+
+      // Notices tab full feed
+      const container = document.getElementById("noticesContainer");
+      if (!container) return;
+
+      const q = (document.getElementById("noticeSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = noticesList.filter(n => {
+        const catOk = selectedCategory === "ALL" || n.category === selectedCategory;
+        const textOk =
+          n.title.toLowerCase().includes(q) ||
+          n.content.toLowerCase().includes(q) ||
+          n.village.toLowerCase().includes(q) ||
+          (n.refNo && n.refNo.toLowerCase().includes(q));
+        return catOk && textOk;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-500">
+            No circulars or notices match the selected filter.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(n => `
+        <article class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white space-y-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-md font-bold bg-teal-50 text-teal-900 border border-teal-200">${escapeHtml(n.category)}</span>
+                ${n.refNo ? `<span class="font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(n.refNo)}</span>` : ""}
+                <span class="text-slate-500">${escapeHtml(n.date)}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(n.title)}</h3>
+            </div>
+
+            ${isStaffLoggedIn ? `
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openEditNoticeModal('${n.id}')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold cursor-pointer">
+                  Edit
+                </button>
+                <button type="button" onclick="deleteNoticeItem('${n.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">
+                  Delete
+                </button>
+              </div>
+            ` : ""}
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(n.content)}</p>
+          <p class="text-xs text-slate-500 pt-1 border-t border-slate-100">
+            <strong>Village / Area:</strong> ${escapeHtml(n.village)} &bull; Tahsildar Office, Peddavadagur (1217)
+          </p>
+        </article>
+      `).join("");
+    }
+
+    function openPostModal() {
+      if (!isStaffLoggedIn) {
+        openLoginModal();
+        return;
+      }
+      document.getElementById("editNoticeId").value = "";
+      document.getElementById("postModalTitle").textContent = "Post Peddavadagur Circular / Notice";
+      document.getElementById("postForm").reset();
+      document.getElementById("noticeVillageInput").value = "Peddavaduguru Mandal (All Villages)";
+      document.getElementById("noticeDateInput").value = new Date().toISOString().split("T")[0];
+      document.getElementById("postModal").classList.remove("hidden");
+      document.getElementById("noticeTitleInput").focus();
+    }
+
+    function openEditNoticeModal(id) {
+      if (!isStaffLoggedIn) {
+        openLoginModal();
+        return;
+      }
+      const item = noticesList.find(n => n.id === id);
+      if (!item) return;
+
+      document.getElementById("editNoticeId").value = item.id;
+      document.getElementById("postModalTitle").textContent = "Edit Circular / Notice";
+      document.getElementById("noticeTitleInput").value = item.title;
+      document.getElementById("noticeCategoryInput").value = item.category;
+      document.getElementById("noticeVillageInput").value = item.village;
+      document.getElementById("noticeRefInput").value = item.refNo || "";
+      document.getElementById("noticeDateInput").value = item.date;
+      document.getElementById("noticeMatterInput").value = item.content;
+      document.getElementById("postModal").classList.remove("hidden");
+    }
+
+    function closePostModal() {
+      document.getElementById("postModal").classList.add("hidden");
+    }
+
+    function handlePostFormSubmit(event) {
+      event.preventDefault();
+      if (!isStaffLoggedIn) {
+        showToast("Please sign in via Office Login first.");
+        return;
+      }
+
+      const editId = document.getElementById("editNoticeId").value;
+      const title = document.getElementById("noticeTitleInput").value.trim();
+      const category = document.getElementById("noticeCategoryInput").value;
+      const village = document.getElementById("noticeVillageInput").value.trim() || "Peddavaduguru Mandal (All Villages)";
+      const refNo = document.getElementById("noticeRefInput").value.trim();
+      const date = document.getElementById("noticeDateInput").value || new Date().toISOString().split("T")[0];
+      const content = document.getElementById("noticeMatterInput").value.trim();
+
+      if (!title || !content) return;
+
+      if (editId) {
+        const idx = noticesList.findIndex(n => n.id === editId);
+        if (idx !== -1) {
+          noticesList[idx] = { ...noticesList[idx], title, category, village, refNo, date, content };
+          showToast("Notice updated in Peddavadagur portal.");
+        }
+      } else {
+        noticesList.unshift({
+          id: "n-" + Date.now(),
+          title,
+          category,
+          village,
+          refNo,
+          date,
+          content
+        });
+        showToast("New Peddavadagur notice published.");
+      }
+
+      saveNoticesToStorage();
+      renderNotices();
+      closePostModal();
+      switchTab("notices");
+    }
+
+    function deleteNoticeItem(id) {
+      if (!isStaffLoggedIn) return;
+      noticesList = noticesList.filter(n => n.id !== id);
+      saveNoticesToStorage();
+      renderNotices();
+      showToast("Notice removed.");
+    }
+
+    // ---------- 7. HELPERS ----------
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastText");
+      text.textContent = message;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3000);
+    }
+
+    // Boot app
+    document.addEventListener("DOMContentLoaded", () => {
+      loadNoticesFromStorage();
+      renderVillages();
+      restoreAuthSession();
+    });
+  </script>
+</body>
+</html>
